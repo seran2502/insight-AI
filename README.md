@@ -82,6 +82,18 @@ insight-AI/
 └── .gitignore
 ```
 
+## UX standards and project skill
+
+The repository includes a Codex-compatible, project-scoped UI/UX Pro Max guide at `.agents/skills/ui-ux-pro-max/SKILL.md`, plus the INSIGHT AI design-system source of truth at `design-system/insight-ai/MASTER.md`.
+
+For the full searchable upstream skill catalog, run from the project root:
+
+```bash
+npx ui-ux-pro-max-cli init --ai codex
+```
+
+See [UX improvement log](docs/UX-IMPROVEMENTS.md) for implemented updates and remaining browser QA.
+
 ## Portfolio note
 
 Suggested case-study framing: **INSIGHT AI — Designing a clearer way to understand business performance.**
