@@ -16,6 +16,7 @@
   <script src="script.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#pageContent">Skip to main content</a>
   <div class="app-shell" id="appShell">
     <aside class="sidebar" id="sidebar" aria-label="Main navigation">
       <a class="brand" href="#dashboard" aria-label="Insight AI home">
@@ -60,14 +61,14 @@
     <div class="main-column">
       <header class="topbar">
         <div class="topbar-left">
-          <button class="icon-button mobile-menu-button" id="mobileMenuButton" aria-label="Open navigation"><i data-lucide="menu"></i></button>
+          <button class="icon-button mobile-menu-button" id="mobileMenuButton" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><i data-lucide="menu"></i></button>
           <div class="breadcrumb"><span>Workspace</span><i data-lucide="chevron-right"></i><strong id="pageCrumb">Dashboard</strong></div>
         </div>
         <div class="topbar-actions">
           <label class="global-search"><i data-lucide="search"></i><input id="globalSearch" type="search" placeholder="Search anything..." aria-label="Search dashboard"><kbd>⌘ K</kbd></label>
           <button class="icon-button topbar-date" id="dateFilterButton"><i data-lucide="calendar-days"></i><span>Last 30 days</span><i data-lucide="chevron-down" class="tiny-icon"></i></button>
           <div class="dropdown-wrap">
-            <button class="icon-button notification-trigger" id="notificationButton" aria-label="Notifications"><i data-lucide="bell"></i><span class="notification-dot"></span></button>
+            <button class="icon-button notification-trigger" id="notificationButton" aria-label="Notifications" aria-controls="notificationMenu" aria-expanded="false"><i data-lucide="bell"></i><span class="notification-dot"></span></button>
             <div class="dropdown-menu notification-menu" id="notificationMenu">
               <div class="dropdown-heading"><strong>Notifications</strong><button class="text-button" id="markAllRead">Mark all read</button></div>
               <div class="dropdown-notice"><span class="notice-icon notice-blue"><i data-lucide="trending-up"></i></span><div><strong>Revenue is up 12.8%</strong><p>Your revenue outperformed last month.</p><small>12 minutes ago</small></div></div>
@@ -76,7 +77,7 @@
             </div>
           </div>
           <div class="dropdown-wrap">
-            <button class="topbar-avatar" id="profileButton" aria-label="Profile menu"><span class="avatar avatar-blue">SK</span><i data-lucide="chevron-down"></i></button>
+            <button class="topbar-avatar" id="profileButton" aria-label="Profile menu" aria-controls="profileMenu" aria-expanded="false"><span class="avatar avatar-blue">SK</span><i data-lucide="chevron-down"></i></button>
             <div class="dropdown-menu profile-menu" id="profileMenu">
               <div class="profile-menu-head"><span class="avatar avatar-blue">SK</span><div><strong>Seran Kumar</strong><small>seran@example.com</small></div></div>
               <a href="#settings"><i data-lucide="user-round"></i> My profile</a>
@@ -87,7 +88,7 @@
         </div>
       </header>
 
-      <main class="page-content" id="pageContent" tabindex="-1">
+      <main class="page-content" id="pageContent" tabindex="-1" aria-label="Dashboard content" aria-live="polite">
         <div class="loading-state"><span class="loader"></span><p>Preparing your workspace...</p></div>
       </main>
       <footer class="app-footer"><span>© 2026 INSIGHT AI</span><span><span class="live-dot"></span> All systems operational</span><span>Demo environment · Sample data</span></footer>
