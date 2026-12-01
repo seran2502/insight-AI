@@ -229,6 +229,7 @@
     });
     $("#sidebar").classList.remove("mobile-open");
     $("#mobileOverlay").classList.remove("show");
+    $("#mobileMenuButton").setAttribute("aria-expanded","false");
     $("#notificationMenu").classList.remove("open");
     $("#profileMenu").classList.remove("open");
     bindPageEvents();
@@ -363,23 +364,23 @@
     setTimeout(()=>{submit.disabled=false;toast("Demo "+(state.route==="register"?"account created":"sign in")+" successful. No credentials were saved.");location.hash="#dashboard";},650);
   }
 
-  $("#mobileMenuButton").addEventListener("click",()=>{$("#sidebar").classList.add("mobile-open");$("#mobileOverlay").classList.add("show");});
-  $("#mobileOverlay").addEventListener("click",()=>{$("#sidebar").classList.remove("mobile-open");$("#mobileOverlay").classList.remove("show");});
-  $("#notificationButton").addEventListener("click",()=>{$("#notificationMenu").classList.toggle("open");$("#profileMenu").classList.remove("open");});
-  $("#profileButton").addEventListener("click",()=>{$("#profileMenu").classList.toggle("open");$("#notificationMenu").classList.remove("open");});
+  $("#mobileMenuButton").addEventListener("click",()=>{$("#sidebar").classList.add("mobile-open");$("#mobileOverlay").classList.add("show");$("#mobileMenuButton").setAttribute("aria-expanded","true");});
+  $("#mobileOverlay").addEventListener("click",()=>{$("#sidebar").classList.remove("mobile-open");$("#mobileOverlay").classList.remove("show");$("#mobileMenuButton").setAttribute("aria-expanded","false");$("#mobileMenuButton").focus();});
+  $("#notificationButton").addEventListener("click",()=>{const open=$("#notificationMenu").classList.toggle("open");$("#notificationButton").setAttribute("aria-expanded",String(open));$("#profileMenu").classList.remove("open");$("#profileButton").setAttribute("aria-expanded","false");});
+  $("#profileButton").addEventListener("click",()=>{const open=$("#profileMenu").classList.toggle("open");$("#profileButton").setAttribute("aria-expanded",String(open));$("#notificationMenu").classList.remove("open");$("#notificationButton").setAttribute("aria-expanded","false");});
   $("#sidebarProfile").addEventListener("click",()=>{location.hash="#settings";});
   $("#signOutButton").addEventListener("click",()=>{ $("#profileMenu").classList.remove("open");location.hash="#login";toast("You have left the demo workspace.");});
   $("#dateFilterButton").addEventListener("click",openDateModal);
   $("#markAllRead").addEventListener("click",()=>{state.notificationsRead=true;$("#notificationMenu").classList.remove("open");toast("Notifications marked as read.");});
   $("#globalSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){const q=e.target.value.toLowerCase();const match=[["customers",["customer","user"]],["transactions",["transaction","payment"]],["analytics",["analytic","chart"]],["insights",["insight","ai"]],["reports",["report"]],["settings",["setting"]]].find(pair=>pair[1].some(term=>q.includes(term)));if(match){location.hash="#"+match[0];e.target.blur();}else toast("No matching page. Try customers, analytics or reports.");}});
-  document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#globalSearch").focus();}if(e.key==="Escape"){ $("#notificationMenu").classList.remove("open");$("#profileMenu").classList.remove("open");$("#sidebar").classList.remove("mobile-open");$("#mobileOverlay").classList.remove("show");}});
+  document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#globalSearch").focus();}if(e.key==="Escape"){ $("#notificationMenu").classList.remove("open");$("#profileMenu").classList.remove("open");$("#notificationButton").setAttribute("aria-expanded","false");$("#profileButton").setAttribute("aria-expanded","false");$("#sidebar").classList.remove("mobile-open");$("#mobileOverlay").classList.remove("show");$("#mobileMenuButton").setAttribute("aria-expanded","false");}});
   document.addEventListener("click",e=>{
     const toastButton=e.target.closest("[data-toast]");
     if(toastButton) toast(toastButton.dataset.toast);
     const range=e.target.closest("[data-date-range]");
     if(range){state.dateRange=range.dataset.dateRange;localStorage.setItem("insight-date-range",state.dateRange);$("#dateFilterButton").innerHTML=icon("calendar-days")+'<span>'+state.dateRange+'</span>'+icon("chevron-down","tiny-icon");modal.close();renderIcons();toast("Date range updated.");}
     if(e.target.closest("[data-close-modal]")) modal.close();
-    if(!e.target.closest(".dropdown-wrap")){$("#notificationMenu").classList.remove("open");$("#profileMenu").classList.remove("open");}
+    if(!e.target.closest(".dropdown-wrap")){$("#notificationMenu").classList.remove("open");$("#profileMenu").classList.remove("open");$("#notificationButton").setAttribute("aria-expanded","false");$("#profileButton").setAttribute("aria-expanded","false");}
   });
   modal.addEventListener("click",e=>{if(e.target===modal)modal.close();});
   window.addEventListener("hashchange",render);
