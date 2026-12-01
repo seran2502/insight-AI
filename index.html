@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f5f7">
+  <meta name="description" content="INSIGHT AI — a modern analytics workspace for understanding revenue, customers and business performance.">
+  <title>INSIGHT AI — Business Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/font/lucide.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#dashboard" aria-label="Insight AI home">
+        <span class="brand-mark"><i data-lucide="audio-waveform"></i></span>
+        <span class="brand-name">INSIGHT<span>AI</span></span>
+      </a>
+      <div class="workspace-switcher">
+        <span class="workspace-icon">S</span>
+        <span class="workspace-copy"><strong>Studio workspace</strong><small>Free plan</small></span>
+        <i data-lucide="chevrons-up-down"></i>
+      </div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav-list" id="primaryNav">
+        <a href="#dashboard" class="nav-link active" data-route="dashboard"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+        <a href="#analytics" class="nav-link" data-route="analytics"><i data-lucide="chart-no-axes-combined"></i><span>Analytics</span></a>
+        <a href="#insights" class="nav-link" data-route="insights"><i data-lucide="sparkles"></i><span>AI Insights</span><span class="nav-pill">New</span></a>
+        <a href="#customers" class="nav-link" data-route="customers"><i data-lucide="users"></i><span>Customers</span></a>
+        <a href="#transactions" class="nav-link" data-route="transactions"><i data-lucide="arrow-left-right"></i><span>Transactions</span></a>
+        <a href="#reports" class="nav-link" data-route="reports"><i data-lucide="file-chart-column"></i><span>Reports</span></a>
+      </nav>
+      <div class="nav-label nav-label-spaced">MANAGE</div>
+      <nav class="nav-list">
+        <a href="#notifications" class="nav-link" data-route="notifications"><i data-lucide="bell"></i><span>Notifications</span><span class="notification-dot"></span></a>
+        <a href="#team" class="nav-link" data-route="team"><i data-lucide="users-round"></i><span>Team</span></a>
+        <a href="#settings" class="nav-link" data-route="settings"><i data-lucide="settings-2"></i><span>Settings</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="upgrade-card">
+          <div class="upgrade-icon"><i data-lucide="zap"></i></div>
+          <strong>Unlock more insights</strong>
+          <p>Get deeper analytics with the Pro plan.</p>
+          <button class="upgrade-button" data-toast="You're viewing a demo. Upgrade is not available yet.">Explore plans <i data-lucide="arrow-up-right"></i></button>
+        </div>
+        <button class="profile-mini" id="sidebarProfile" aria-label="Open profile menu">
+          <span class="avatar avatar-blue">SK</span>
+          <span class="profile-copy"><strong>Seran Kumar</strong><small>Admin account</small></span>
+          <i data-lucide="ellipsis"></i>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-menu-button" id="mobileMenuButton" aria-label="Open navigation"><i data-lucide="menu"></i></button>
+          <div class="breadcrumb"><span>Workspace</span><i data-lucide="chevron-right"></i><strong id="pageCrumb">Dashboard</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <label class="global-search"><i data-lucide="search"></i><input id="globalSearch" type="search" placeholder="Search anything..." aria-label="Search dashboard"><kbd>⌘ K</kbd></label>
+          <button class="icon-button topbar-date" id="dateFilterButton"><i data-lucide="calendar-days"></i><span>Last 30 days</span><i data-lucide="chevron-down" class="tiny-icon"></i></button>
+          <div class="dropdown-wrap">
+            <button class="icon-button notification-trigger" id="notificationButton" aria-label="Notifications"><i data-lucide="bell"></i><span class="notification-dot"></span></button>
+            <div class="dropdown-menu notification-menu" id="notificationMenu">
+              <div class="dropdown-heading"><strong>Notifications</strong><button class="text-button" id="markAllRead">Mark all read</button></div>
+              <div class="dropdown-notice"><span class="notice-icon notice-blue"><i data-lucide="trending-up"></i></span><div><strong>Revenue is up 12.8%</strong><p>Your revenue outperformed last month.</p><small>12 minutes ago</small></div></div>
+              <div class="dropdown-notice"><span class="notice-icon notice-purple"><i data-lucide="user-plus"></i></span><div><strong>New customer segment</strong><p>18 new customers joined this week.</p><small>2 hours ago</small></div></div>
+              <a class="dropdown-footer" href="#notifications">View all notifications</a>
+            </div>
+          </div>
+          <div class="dropdown-wrap">
+            <button class="topbar-avatar" id="profileButton" aria-label="Profile menu"><span class="avatar avatar-blue">SK</span><i data-lucide="chevron-down"></i></button>
+            <div class="dropdown-menu profile-menu" id="profileMenu">
+              <div class="profile-menu-head"><span class="avatar avatar-blue">SK</span><div><strong>Seran Kumar</strong><small>seran@example.com</small></div></div>
+              <a href="#settings"><i data-lucide="user-round"></i> My profile</a>
+              <a href="#settings"><i data-lucide="settings-2"></i> Settings</a>
+              <button id="signOutButton"><i data-lucide="log-out"></i> Sign out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-content" id="pageContent" tabindex="-1">
+        <div class="loading-state"><span class="loader"></span><p>Preparing your workspace...</p></div>
+      </main>
+      <footer class="app-footer"><span>© 2026 INSIGHT AI</span><span><span class="live-dot"></span> All systems operational</span><span>Demo environment · Sample data</span></footer>
+    </div>
+  </div>
+
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <dialog class="modal" id="globalModal" aria-labelledby="modalTitle">
+    <div class="modal-head"><div><span class="eyebrow">INSIGHT AI</span><h2 id="modalTitle">Choose a date range</h2></div><button class="icon-button" data-close-modal aria-label="Close dialog"><i data-lucide="x"></i></button></div>
+    <div class="modal-body" id="modalBody"></div>
+  </dialog>
+</body>
+</html>
